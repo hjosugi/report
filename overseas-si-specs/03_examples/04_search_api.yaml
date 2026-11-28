@@ -1,0 +1,128 @@
+openapi: 3.1.1
+info:
+  title: 給付申請受付システム・職員向け申請検索API
+  version: 1.0.0
+  description: |
+    架空案件の記入例。画面UI-01の検索操作から呼び出す。
+    FR-01（検索）とFR-02（閲覧範囲）に対応する。
+paths:
+  /applications:
+    get:
+      operationId: searchApplications
+      summary: ログイン中の職員が閲覧できる申請を検索する
+      description: |
+        applicationIdとstatusの少なくとも一方を指定する。両方指定した場合はAND検索。
+        明示した値が空文字または不正な場合、もう一方が有効でも400を返す。
+        画面は初期表示時には呼び出さない。職員は自拠点、監督者は全拠点を閲覧できる。
+        閲覧範囲は認証情報から判断する。閲覧範囲内で絞り込み、
+        applicationIdの昇順で先頭100件を返す。対象外の申請と存在しない申請はともに空配列。
+      security:
+        - StaffAccess: []
+      parameters:
+        - name: applicationId
+          in: query
+          required: false
+          description: 先頭ゼロを含む半角数字8桁の申請ID。完全一致で検索する。
+          schema:
+            $ref: '#/components/schemas/ApplicationId'
+          example: '00000001'
+        - name: status
+          in: query
+          required: false
+          description: 申請の現在の状態。
+          schema:
+            $ref: '#/components/schemas/Status'
+          example: RECEIVED
+      responses:
+        '200':
+          description: 検索成功。該当なし・閲覧範囲外の場合も同じ構造を返す。
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 100
+                    items:
+                      $ref: '#/components/schemas/Application'
+              examples:
+                ownOfficeMatch:
+                  summary: T01の職員が申請ID 00000001を検索
+                  value:
+                    items:
+                      - applicationId: '00000001'
+                        officeCode: T01
+                        status: RECEIVED
+                        receivedAt: '2026-11-27T00:00:00+09:00'
+                noVisibleMatch:
+                  summary: 該当なし、または他拠点の申請
+                  value: {items: []}
+        '400':
+          description: 検索条件が両方とも未指定、または指定値が空・形式不正・列挙値外。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: {code: INVALID_FILTER}
+        '401':
+          description: 有効な認証情報がない。
+          headers:
+            WWW-Authenticate:
+              description: Bearer認証を案内する。
+              schema: {type: string}
+              example: Bearer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: {code: UNAUTHENTICATED}
+        '403':
+          description: 認証済みだが職員・監督者のどちらの検索権限も持っていない。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: {code: FORBIDDEN}
+components:
+  securitySchemes:
+    StaffAccess:
+      type: http
+      scheme: bearer
+      description: 記入例ではBearer認証を使い、サーバー側で職員の役割と拠点を照合する。
+  schemas:
+    ApplicationId:
+      type: string
+      minLength: 8
+      maxLength: 8
+      pattern: '^[0-9]{8}$'
+    Status:
+      type: string
+      enum: [RECEIVED, APPROVED]
+    Application:
+      type: object
+      additionalProperties: false
+      required: [applicationId, officeCode, status, receivedAt]
+      properties:
+        applicationId:
+          $ref: '#/components/schemas/ApplicationId'
+        officeCode:
+          type: string
+          minLength: 1
+          description: 申請の受付拠点コード。
+        status:
+          $ref: '#/components/schemas/Status'
+        receivedAt:
+          type: string
+          format: date-time
+          description: 受付日時。タイムゾーン情報を含む。
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code:
+          type: string
+          enum: [INVALID_FILTER, UNAUTHENTICATED, FORBIDDEN]
