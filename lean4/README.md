@@ -22,11 +22,11 @@ totalRows (xs ++ ys) = totalRows xs + totalRows ys
 
 **ブラウザで試す場合**はLean Webの環境選択で`v4.36.0`とmathlibを含む版を選び、`examples/`にあるファイルを一つ、`import`から末尾まで貼る。最初は`Batch.lean`が短い。右側のInfoviewで`All Messages`を開くと、合計の`19`と範囲外アクセスの`none`が見える。証明中の行にカーソルを合わせると、その位置で残っているゴールを読める。[Lean Web](https://live.lean-lang.org/) · [Batch.lean](examples/Batch.lean)
 
-**手元で試す場合**は、公式の手順でVS CodeのLean 4拡張機能とelanをセットアップする。以下はGitが入ったシェルで、まだリポジトリを取得していない場合の手順。すでに手元にあれば`research/lean4/examples`に移動する。[公式インストール手順](https://lean-lang.org/install/)
+**手元で試す場合**は、公式の手順でVS CodeのLean 4拡張機能とelanをセットアップする。以下はGitが入ったシェルで、まだリポジトリを取得していない場合の手順。すでに手元にあれば`lean4/examples`に移動する。[公式インストール手順](https://lean-lang.org/install/)
 
 ```sh
-git clone https://github.com/hjosugi/hjosugi.git
-cd hjosugi/research/lean4/examples
+git clone https://github.com/hjosugi/report.git
+cd report/lean4/examples
 lean --version
 lean --run FirstSteps.lean
 lean Language.lean

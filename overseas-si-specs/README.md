@@ -2,7 +2,7 @@
 
 2026年11月28日確認。海外の受託開発で、業務要件・画面・外部連携・バッチをどう記録し、どの形式で顧客に渡すかを調べた。先に全体像を読む場合は[調査レポート（PDF）](01_report/research_report.pdf)、原典に進む場合は[同じレポートのMarkdown版](01_report/research_report.md)から読める。
 
-[全ファイルをZIPでダウンロード](https://github.com/hjosugi/hjosugi/raw/refs/heads/main/research/overseas-si-specs/overseas-si-specs.zip)
+[全ファイルをZIPでダウンロード](https://github.com/hjosugi/report/raw/refs/heads/main/overseas-si-specs/overseas-si-specs.zip)
 
 ## 実案件を読む
 

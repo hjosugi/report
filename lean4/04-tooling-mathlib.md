@@ -16,7 +16,7 @@
 
 ## プロジェクトを再現する
 
-[目次の取得手順](README.md)のあと、`research/lean4/examples`をカレントディレクトリにする。VS Codeでも、このフォルダーを開く。`lean-toolchain`はLean本体を、`lakefile.toml`の`rev`はmathlibを固定している。指定したコミットはmathlibの`v4.36.0`タグに対応し、そのリポジトリ内の`lean-toolchain`も同じ版を指す。[教材のLake設定](examples/lakefile.toml) · [mathlibが指定するLeanの版](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/lean-toolchain)
+[目次の取得手順](README.md)のあと、`lean4/examples`をカレントディレクトリにする。VS Codeでも、このフォルダーを開く。`lean-toolchain`はLean本体を、`lakefile.toml`の`rev`はmathlibを固定している。指定したコミットはmathlibの`v4.36.0`タグに対応し、そのリポジトリ内の`lean-toolchain`も同じ版を指す。[教材のLake設定](examples/lakefile.toml) · [mathlibが指定するLeanの版](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/lean-toolchain)
 
 ```sh
 lean --version
