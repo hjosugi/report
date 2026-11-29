@@ -9,5 +9,6 @@
 | [Lean 4を学ぶ](lean4/README.md) | 言語、証明、コンパイラ、開発環境とmathlib、採用事例。実行できる例付き |
 | [海外SIerの仕様書・調査レポートと記入例](overseas-si-specs/README.md) | 調達条件、公開設計書、画面・バッチ・APIの記入例 |
 | [t8y2はどのOSSに何を貢献したか](t8y2-oss-contributions/README.md) | 公開PRから確認した貢献先と件数 |
+| [SWE選考を通過した人の体験記と準備](interview-prep/README.md) | PayPay・CodeSignal・Google・Sakana AIの公開体験、再受験手順、初見練習 |
 
 調査時点の情報に基づく。日付は各レポートに記載している。
