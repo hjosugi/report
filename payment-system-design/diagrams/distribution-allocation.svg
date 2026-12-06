@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" role="img">
+<title>5,000 円の支払いを優先順位で分ける例</title>
+<desc>Points 1,200 円、Wallet 2,000 円、Card 1,800 円で合計 5,000 円になる。Bank は 0 円で予備。使う額は、残りの額と使える額の小さいほう。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo",sans-serif}.th{font-size:14px;font-weight:500;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.arr{stroke:#57606a;stroke-width:1.5;fill:none}.c-purple rect{fill:#eeedfe;stroke:#7f77dd}.c-teal rect{fill:#e1f5ee;stroke:#1d9e75}.c-gray rect{fill:#f1efe8;stroke:#888780}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text class="th" x="30" y="28">¥5,000 の支払いを、優先順位で分ける</text>
+<g class="c-teal"><rect x="40" y="48" width="144" height="52" rx="6" stroke-width="0.5"/><text class="th" x="112" y="74" text-anchor="middle" dominant-baseline="central">Points ¥1,200</text></g>
+<g class="c-purple"><rect x="184" y="48" width="240" height="52" rx="6" stroke-width="0.5"/><text class="th" x="304" y="74" text-anchor="middle" dominant-baseline="central">Wallet ¥2,000</text></g>
+<g class="c-gray"><rect x="424" y="48" width="216" height="52" rx="6" stroke-width="0.5"/><text class="th" x="532" y="74" text-anchor="middle" dominant-baseline="central">Card ¥1,800</text></g>
+<line x1="40" y1="100" x2="40" y2="108" stroke="#8a8a8a" stroke-width="0.5"/>
+<line x1="184" y1="100" x2="184" y2="108" stroke="#8a8a8a" stroke-width="0.5"/>
+<line x1="424" y1="100" x2="424" y2="108" stroke="#8a8a8a" stroke-width="0.5"/>
+<line x1="640" y1="100" x2="640" y2="108" stroke="#8a8a8a" stroke-width="0.5"/>
+<text class="ts" x="40" y="124" text-anchor="middle">¥0</text>
+<text class="ts" x="184" y="124" text-anchor="middle">¥1,200</text>
+<text class="ts" x="424" y="124" text-anchor="middle">¥3,200</text>
+<text class="ts" x="640" y="124" text-anchor="middle">¥5,000</text>
+<text class="ts" x="30" y="166">順位</text>
+<text class="ts" x="80" y="166">支払い元</text>
+<text class="ts" x="200" y="166">使える額</text>
+<text class="ts" x="310" y="166">使う額</text>
+<text class="ts" x="410" y="166">種類</text>
+<line x1="30" y1="174" x2="650" y2="174" stroke="#8a8a8a" stroke-width="0.5"/>
+<text class="ts" x="30" y="198">1</text><text class="th" x="80" y="198">Points</text><text class="ts" x="200" y="198">¥1,200</text><text class="ts" x="310" y="198">¥1,200</text><text class="ts" x="410" y="198">内部・即時</text>
+<text class="ts" x="30" y="226">2</text><text class="th" x="80" y="226">Wallet</text><text class="ts" x="200" y="226">¥2,000</text><text class="ts" x="310" y="226">¥2,000</text><text class="ts" x="410" y="226">内部・即時</text>
+<text class="ts" x="30" y="254">3</text><text class="th" x="80" y="254">Card</text><text class="ts" x="200" y="254">余裕あり</text><text class="ts" x="310" y="254">¥1,800</text><text class="ts" x="410" y="254">外部・auth のあと capture</text>
+<text class="ts" x="30" y="282">4</text><text class="th" x="80" y="282">Bank</text><text class="ts" x="200" y="282">余裕あり</text><text class="ts" x="310" y="282">¥0</text><text class="ts" x="410" y="282">外部・遅いことがある（予備）</text>
+<line x1="30" y1="298" x2="650" y2="298" stroke="#8a8a8a" stroke-width="0.5"/>
+<text class="ts" x="30" y="326">使う額 = min(残りの額, 使える額)。上から順に取る。</text>
+<text class="ts" x="30" y="348">使える額 = min(残高, 上限)。上限は points や加盟店の規則で決まる。</text>
+<text class="ts" x="30" y="370">4 位の Bank は、上の支払い元が失敗したときの予備になる。</text>
+<text class="ts" x="30" y="392">plan は DB に保存する。作り直すときは plan_version を上げる。</text>
+</svg>

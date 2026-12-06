@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" role="img">
+<title>wallet の3つの残高欄とお金の動き</title>
+<desc>入金は外部から pending_incoming に入り、PSP の確認で available_balance に移る。出金は available_balance から pending_outgoing に移り、PSP が成功すると外部へ出る。失敗すると available_balance に戻る。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo",sans-serif}.th{font-size:14px;font-weight:500;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.arr{stroke:#57606a;stroke-width:1.5;fill:none}.c-purple rect{fill:#eeedfe;stroke:#7f77dd}.c-teal rect{fill:#e1f5ee;stroke:#1d9e75}.c-gray rect{fill:#f1efe8;stroke:#888780}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<g class="c-gray"><rect x="20" y="60" width="120" height="56" rx="8" stroke-width="0.5"/><text class="th" x="80" y="80" text-anchor="middle" dominant-baseline="central">外部</text><text class="ts" x="80" y="100" text-anchor="middle" dominant-baseline="central">銀行・PSP</text></g>
+<g class="c-purple"><rect x="230" y="60" width="150" height="56" rx="8" stroke-width="0.5"/><text class="th" x="305" y="80" text-anchor="middle" dominant-baseline="central">pending_incoming</text><text class="ts" x="305" y="100" text-anchor="middle" dominant-baseline="central">確認待ちの入金</text></g>
+<g class="c-teal"><rect x="470" y="60" width="180" height="216" rx="8" stroke-width="0.5"/><text class="th" x="560" y="156" text-anchor="middle" dominant-baseline="central">available_balance</text><text class="ts" x="560" y="180" text-anchor="middle" dominant-baseline="central">今使えるお金</text></g>
+<g class="c-purple"><rect x="230" y="220" width="150" height="56" rx="8" stroke-width="0.5"/><text class="th" x="305" y="240" text-anchor="middle" dominant-baseline="central">pending_outgoing</text><text class="ts" x="305" y="260" text-anchor="middle" dominant-baseline="central">確保した出金</text></g>
+<g class="c-gray"><rect x="20" y="220" width="120" height="56" rx="8" stroke-width="0.5"/><text class="th" x="80" y="240" text-anchor="middle" dominant-baseline="central">外部</text><text class="ts" x="80" y="260" text-anchor="middle" dominant-baseline="central">銀行・PSP</text></g>
+<line x1="142" y1="88" x2="228" y2="88" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="185" y="78" text-anchor="middle">入金を申請</text>
+<line x1="382" y1="88" x2="468" y2="88" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="425" y="78" text-anchor="middle">PSP が確認</text>
+<line x1="468" y1="240" x2="382" y2="240" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="425" y="230" text-anchor="middle">出金を申請</text>
+<line x1="228" y1="240" x2="142" y2="240" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="185" y="230" text-anchor="middle">PSP が成功</text>
+<line x1="382" y1="262" x2="468" y2="262" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowr)"/>
+<text x="425" y="292" font-size="12" text-anchor="middle" fill="#E24B4A">失敗: 戻す</text>
+<line x1="305" y1="118" x2="305" y2="134" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowr)"/>
+<text x="305" y="152" font-size="12" text-anchor="middle" fill="#E24B4A">PSP が失敗</text>
+<text x="305" y="170" font-size="12" text-anchor="middle" fill="#E24B4A">減らして FAILED</text>
+<text class="th" x="30" y="332">例</text>
+<text class="ts" x="30" y="356">入金 $100: 申請 → available 0、pending_incoming 100</text>
+<text class="ts" x="30" y="378">　　　　　　PSP が確認 → available 100、pending_incoming 0</text>
+<text class="ts" x="30" y="400">出金 $40: 申請 → available から pending_outgoing へ 40 移す</text>
+<text class="ts" x="30" y="422">　　　　　　成功 → pending_outgoing が 40 減る。失敗 → available に戻す</text>
+</svg>

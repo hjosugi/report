@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="460" viewBox="0 0 680 460" role="img">
+<title>支払いの状態遷移</title>
+<desc>PENDING から PROCESSING へ進む。PROCESSING から AUTHORIZED か DECLINED に分かれる。AUTHORIZED は SETTLING を経て SETTLED になる。SETTLING からは SETTLEMENT_FAILED にもなる。PROCESSING は timeout のとき照合ジョブに問い合わせる。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo",sans-serif}.th{font-size:14px;font-weight:500;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.arr{stroke:#57606a;stroke-width:1.5;fill:none}.c-purple rect{fill:#eeedfe;stroke:#7f77dd}.c-teal rect{fill:#e1f5ee;stroke:#1d9e75}.c-gray rect{fill:#f1efe8;stroke:#888780}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<g class="c-gray"><rect x="20" y="120" width="95" height="48" rx="8" stroke-width="0.5"/><text class="th" x="67" y="144" text-anchor="middle" dominant-baseline="central">PENDING</text></g>
+<g class="c-purple"><rect x="150" y="120" width="110" height="48" rx="8" stroke-width="0.5"/><text class="th" x="205" y="144" text-anchor="middle" dominant-baseline="central">PROCESSING</text></g>
+<g class="c-teal"><rect x="310" y="50" width="110" height="48" rx="8" stroke-width="0.5"/><text class="th" x="365" y="74" text-anchor="middle" dominant-baseline="central">AUTHORIZED</text></g>
+<g class="c-gray"><rect x="310" y="190" width="110" height="48" rx="8" stroke-width="0.5"/><text class="th" x="365" y="214" text-anchor="middle" dominant-baseline="central">DECLINED</text></g>
+<g class="c-purple"><rect x="470" y="50" width="100" height="48" rx="8" stroke-width="0.5"/><text class="th" x="520" y="74" text-anchor="middle" dominant-baseline="central">SETTLING</text></g>
+<g class="c-teal"><rect x="596" y="50" width="74" height="48" rx="8" stroke-width="0.5"/><text class="th" x="633" y="74" text-anchor="middle" dominant-baseline="central">SETTLED</text></g>
+<g class="c-gray"><rect x="450" y="190" width="150" height="48" rx="8" stroke-width="0.5"/><text class="th" x="525" y="214" text-anchor="middle" dominant-baseline="central">SETTLEMENT_FAILED</text></g>
+<line x1="117" y1="144" x2="148" y2="144" class="arr" marker-end="url(#arrow)"/>
+<line x1="262" y1="134" x2="308" y2="84" class="arr" marker-end="url(#arrow)"/>
+<line x1="262" y1="154" x2="308" y2="204" class="arr" marker-end="url(#arrow)"/>
+<line x1="422" y1="74" x2="468" y2="74" class="arr" marker-end="url(#arrow)"/>
+<line x1="572" y1="74" x2="594" y2="74" class="arr" marker-end="url(#arrow)"/>
+<line x1="520" y1="100" x2="520" y2="188" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="132" y="134" text-anchor="middle">①</text>
+<text class="ts" x="296" y="116">②</text>
+<text class="ts" x="296" y="180">③</text>
+<text class="ts" x="445" y="66" text-anchor="middle">④</text>
+<text class="ts" x="583" y="66" text-anchor="middle">⑤</text>
+<text class="ts" x="534" y="150">⑦</text>
+<rect x="140" y="200" width="130" height="40" rx="8" fill="none" stroke="#8a8a8a" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="ts" x="205" y="220" text-anchor="middle" dominant-baseline="central">照合ジョブ</text>
+<line x1="190" y1="170" x2="190" y2="198" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<line x1="220" y1="198" x2="220" y2="170" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text class="ts" x="118" y="224">⑥</text>
+<text class="ts" x="30" y="284">① confirm API が受理して 202 を返す</text>
+<text class="ts" x="30" y="306">② worker が PSP の承認を受け取る</text>
+<text class="ts" x="30" y="328">③ PSP が拒否する</text>
+<text class="ts" x="30" y="350">④ 精算バッチが AUTHORIZED の行を確保する</text>
+<text class="ts" x="30" y="372">⑤ 処理業者の確認を受け取る</text>
+<text class="ts" x="30" y="394">⑥ timeout では FAILED にしない。PROCESSING のまま、</text>
+<text class="ts" x="30" y="416">　 照合ジョブが PSP に問い合わせて ② か ③ に進める</text>
+<text class="ts" x="30" y="438">⑦ 精算が失敗、または拒否された</text>
+</svg>
