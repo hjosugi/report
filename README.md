@@ -10,5 +10,6 @@
 | [海外SIerの仕様書・調査レポートと記入例](overseas-si-specs/README.md) | 調達条件、公開設計書、画面・バッチ・APIの記入例 |
 | [t8y2はどのOSSに何を貢献したか](t8y2-oss-contributions/README.md) | 公開PRから確認した貢献先と件数 |
 | [SWE選考を通過した人の体験記と準備](interview-prep/README.md) | PayPay・CodeSignal・Google・Sakana AIの公開体験、再受験手順、初見練習 |
+| [定額・無償枠で使えるAI API](ai-api-subscriptions/README.md) | コーディングエージェント向けの定額LLMプラン、音声認識の単価とWhisper停止日、顔認識APIの料金と制約 |
 
 調査時点の情報に基づく。日付は各レポートに記載している。
