@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420" role="img">
+<title>transfer のロック順と deadlock</title>
+<desc>上段は T1 が A、T2 が B を先にロックして互いに待つ deadlock。下段は両方が wallet_id の昇順で A を先にロックし、T2 が待つだけで進む。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo",sans-serif}.th{font-size:14px;font-weight:500;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.arr{stroke:#57606a;stroke-width:1.5;fill:none}.c-purple rect{fill:#eeedfe;stroke:#7f77dd}.c-teal rect{fill:#e1f5ee;stroke:#1d9e75}.c-gray rect{fill:#f1efe8;stroke:#888780}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text class="th" x="30" y="28">ロック順がバラバラ: 互いに待って進まない</text>
+<g class="c-teal"><rect x="30" y="50" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="100" y="70" text-anchor="middle" dominant-baseline="central">T1: A をロック</text></g>
+<g class="c-gray"><rect x="210" y="50" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="280" y="70" text-anchor="middle" dominant-baseline="central">T1: B を待つ</text></g>
+<g class="c-teal"><rect x="30" y="120" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="100" y="140" text-anchor="middle" dominant-baseline="central">T2: B をロック</text></g>
+<g class="c-gray"><rect x="210" y="120" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="280" y="140" text-anchor="middle" dominant-baseline="central">T2: A を待つ</text></g>
+<line x1="172" y1="70" x2="208" y2="70" class="arr" marker-end="url(#arrow)"/>
+<line x1="172" y1="140" x2="208" y2="140" class="arr" marker-end="url(#arrow)"/>
+<line x1="212" y1="92" x2="168" y2="118" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowr)"/>
+<line x1="212" y1="118" x2="168" y2="92" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowr)"/>
+<text x="385" y="84" font-size="13" fill="#E24B4A">互いに相手のロックを待つ</text>
+<text class="ts" x="385" y="108">→ 片方が失敗して retry になる</text>
+<text class="ts" x="385" y="130">→ 人気の wallet ほど頻発する</text>
+<line x1="30" y1="190" x2="650" y2="190" stroke="#8a8a8a" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="30" y="222">wallet_id の昇順でロック: 待つだけで進む</text>
+<g class="c-teal"><rect x="30" y="244" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="95" y="264" text-anchor="middle" dominant-baseline="central">T1: A をロック</text></g>
+<g class="c-teal"><rect x="180" y="244" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="245" y="264" text-anchor="middle" dominant-baseline="central">T1: B をロック</text></g>
+<g class="c-purple"><rect x="330" y="244" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="395" y="264" text-anchor="middle" dominant-baseline="central">T1: commit</text></g>
+<line x1="162" y1="264" x2="178" y2="264" class="arr" marker-end="url(#arrow)"/>
+<line x1="312" y1="264" x2="328" y2="264" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="30" y="314" width="130" height="40" rx="8" stroke-width="0.5"/><text class="th" x="95" y="334" text-anchor="middle" dominant-baseline="central">T2: A を待つ</text></g>
+<g class="c-teal"><rect x="480" y="314" width="170" height="40" rx="8" stroke-width="0.5"/><text class="th" x="565" y="334" text-anchor="middle" dominant-baseline="central">T2: A、B の順にロック</text></g>
+<line x1="162" y1="334" x2="478" y2="334" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text class="ts" x="320" y="326" text-anchor="middle">待機</text>
+<line x1="462" y1="276" x2="520" y2="312" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="30" y="392">どの transfer も同じ順で取る → 待ち合いの輪ができない</text>
+</svg>

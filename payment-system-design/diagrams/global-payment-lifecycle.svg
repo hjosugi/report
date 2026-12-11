@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420" role="img">
+<title>グローバル決済の役割分担とライフサイクル</title>
+<desc>上段は Client、API Gateway、Orchestrator、Risk と Fraud、外部の PSP とカードネットワークと銀行の順の流れ。Orchestrator は台帳とイベントバスに書く。中段は Created、Authorized、Captured、Settled の状態遷移で、timeout は UNKNOWN として扱う。下段は同期の速い道と非同期の確実な道。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo",sans-serif}.th{font-size:14px;font-weight:500;fill:#1f2328}.ts{font-size:12px;fill:#57606a}.arr{stroke:#57606a;stroke-width:1.5;fill:none}.c-purple rect{fill:#eeedfe;stroke:#7f77dd}.c-teal rect{fill:#e1f5ee;stroke:#1d9e75}.c-gray rect{fill:#f1efe8;stroke:#888780}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text class="th" x="30" y="24">役割分担</text>
+<g class="c-gray"><rect x="10" y="40" width="70" height="50" rx="8" stroke-width="0.5"/><text class="th" x="45" y="65" text-anchor="middle" dominant-baseline="central">Client</text></g>
+<g class="c-gray"><rect x="100" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="150" y="65" text-anchor="middle" dominant-baseline="central">API Gateway</text></g>
+<g class="c-purple"><rect x="222" y="40" width="110" height="50" rx="8" stroke-width="0.5"/><text class="th" x="277" y="65" text-anchor="middle" dominant-baseline="central">Orchestrator</text></g>
+<g class="c-gray"><rect x="354" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="404" y="65" text-anchor="middle" dominant-baseline="central">Risk / Fraud</text></g>
+<g class="c-gray"><rect x="476" y="40" width="194" height="50" rx="8" stroke-width="0.5"/><text class="th" x="573" y="58" text-anchor="middle" dominant-baseline="central">外部</text><text class="ts" x="573" y="76" text-anchor="middle" dominant-baseline="central">PSP・カードネットワーク・銀行</text></g>
+<line x1="82" y1="65" x2="98" y2="65" class="arr" marker-end="url(#arrow)"/>
+<line x1="202" y1="65" x2="220" y2="65" class="arr" marker-end="url(#arrow)"/>
+<line x1="334" y1="65" x2="352" y2="65" class="arr" marker-end="url(#arrow)"/>
+<line x1="456" y1="65" x2="474" y2="65" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="215" y="116" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="285" y="136" text-anchor="middle" dominant-baseline="central">台帳（追記型）</text></g>
+<g class="c-teal"><rect x="385" y="116" width="120" height="40" rx="8" stroke-width="0.5"/><text class="th" x="445" y="136" text-anchor="middle" dominant-baseline="central">イベントバス</text></g>
+<line x1="275" y1="92" x2="275" y2="114" class="arr" marker-end="url(#arrow)"/>
+<line x1="330" y1="92" x2="430" y2="114" class="arr" marker-end="url(#arrow)"/>
+<line x1="30" y1="182" x2="650" y2="182" stroke="#8a8a8a" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="30" y="208">ライフサイクル</text>
+<g class="c-gray"><rect x="20" y="226" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="70" y="248" text-anchor="middle" dominant-baseline="central">Created</text></g>
+<g class="c-purple"><rect x="180" y="226" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="235" y="248" text-anchor="middle" dominant-baseline="central">Authorized</text></g>
+<g class="c-teal"><rect x="350" y="226" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="400" y="248" text-anchor="middle" dominant-baseline="central">Captured</text></g>
+<g class="c-teal"><rect x="510" y="226" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="560" y="248" text-anchor="middle" dominant-baseline="central">Settled</text></g>
+<line x1="122" y1="248" x2="178" y2="248" class="arr" marker-end="url(#arrow)"/>
+<line x1="292" y1="248" x2="348" y2="248" class="arr" marker-end="url(#arrow)"/>
+<line x1="452" y1="248" x2="508" y2="248" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="30" y="296">ほかの状態: 拒否、キャンセル、返金。すべて追記型のイベントで記録する。</text>
+<text x="30" y="318" font-size="13" fill="#E24B4A">PSP を呼んだあとの timeout は、失敗にしない。「不明」として扱う。</text>
+<line x1="30" y1="338" x2="650" y2="338" stroke="#8a8a8a" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="ts" x="30" y="364">同期の速い道: オーソリ。低い latency を優先する。</text>
+<text class="ts" x="30" y="386">非同期の確実な道: capture、精算、照合。正確さを優先する。</text>
+<text class="ts" x="30" y="408">idempotency key は unique 制約で先に確保する。日次の照合でずれを見つける。</text>
+</svg>
