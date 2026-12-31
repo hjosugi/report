@@ -1,9 +1,11 @@
 # 調査レポート
 
-技術選定や設計判断のために調べたレポートをまとめている。各テーマの `README.md` から本文へ進める。
+技術や画面設計を選ぶときに、判断の根拠を後からたどれるよう調査結果をまとめている。
+テーマごとのレポートから、比較した条件や検証手順、参照した資料を確認できる。
 
 | テーマ | 内容 |
 | --- | --- |
+| [UI の配置とアイコンの選び方](ui-ux-review/README.md) | 意味の近さと画面上の距離、文字とアイコンの実測比較、操作して見つかった誤解。再計算用のデータとスクリプト付き |
 | [AZ-104更新アセスメントの全25問](az104/README.md) | App Service、コンテナ、ストレージ、ネットワーク、バックアップ、Entra IDの正解と理由 |
 | [Claude CodeベストプラクティスとMCP基盤](claude-code-and-mcp/README.md) | Claude Codeの機能、開発ワークフロー、Cloudflare・ExecutorのMCPゲートウェイ比較 |
 | [完全無料で仕事に使えるDBクライアントとSQLエディタ](db-gui-clients/README.md) | MySQL・Snowflake・BigQueryを1本で扱う候補と選び方 |
